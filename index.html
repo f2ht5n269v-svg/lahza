@@ -3768,5 +3768,91 @@ audio{height:42px}
  if(g)g.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
 })();
 </script>
+
+<style id="lx-unify-fix4">
+/* حقول التاريخ والوقت: اتجاه ثابت وتوسيط */
+input[type=date],input[type=time]{direction:ltr!important;text-align:center!important;min-height:46px}
+/* زر فتح المرفق بالخزنة: أيقونة بدل الرمز */
+.vfile [data-o]{width:36px!important;height:36px!important;padding:0!important;font-size:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238F7226' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") center/17px no-repeat!important}
+.vfile [data-r]{width:36px!important;height:36px!important;padding:0!important}
+/* خط العنوان الفاضي */
+.page-title:empty::after{display:none}
+/* زر + أنعم */
+.vplus{width:46px!important;height:46px!important;background:var(--bg)!important;color:var(--gold)!important;border:1px solid var(--gold)!important;box-shadow:0 4px 14px rgba(0,0,0,.12)!important}
+.vplus svg{width:22px!important;height:22px!important;stroke-width:1.4}
+/* زر الإغلاق بعيد عن المسمار الذهبي بآلة الزمن */
+#datePickerSheet .sheet-close,#typePickerSheet .sheet-close{top:26px!important;left:26px!important}
+</style>
+
+<style id="lx-unify-fix5">
+/* زر + بالخزنة: يختفي مع إخفاء تبويب الخزنة */
+#tabVault.hidden~#vPlus{display:none!important}
+/* أيقونة موعدك القادم بالرئيسية */
+#vHome .vhome .vbub{border:0!important;width:26px!important;height:26px!important;border-radius:0!important;background:transparent!important}
+/* حقول التاريخ والوقت ما تطلع من النافذة */
+input[type=date],input[type=time]{min-width:0!important;width:100%!important;max-width:100%!important;-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;unicode-bidi:isolate}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:center}
+.sheet-content div[style*="display: flex"]>div{min-width:0}
+</style>
+<script>
+(function(){
+ /* إخفاء زر + عند الانتقال لأي تبويب */
+ var sw=window.switchTab;
+ if(typeof sw==='function'){
+  window.switchTab=function(){
+   var p=document.getElementById('vPlus');if(p)p.classList.add('hidden');
+   return sw.apply(this,arguments);
+  };
+ }
+ /* اتجاه ثابت من اليسار لليمين لحقول التاريخ والوقت */
+ function dirs(root){
+  if(!root.querySelectorAll)return;
+  [].forEach.call(root.querySelectorAll('input[type=date],input[type=time]'),function(i){if(i.dir!=='ltr')i.dir='ltr'});
+ }
+ new MutationObserver(function(ms){
+  ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1)dirs(n)})});
+ }).observe(document.body,{childList:true,subtree:true});
+ dirs(document.body);
+})();
+</script>
+
+<style id="lx-unify-fix6">
+/* أيقونة موعدك القادم بالرئيسية: بدون مربع */
+#tabHome #vHome .vhome .vbub{border:0!important;width:26px!important;height:26px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+/* زر التشغيل: رمز نصي بدل الإيموجي الملوّن */
+.vthumb::after,.lxplay{font-variant-emoji:text}
+/* أزرار الخيارات بنافذة الرسالة: أنعم */
+.sheet-content:has(textarea.text-input) .btn.primary{background:transparent!important;color:var(--gold)!important;border:1px solid var(--gold)!important;box-shadow:none!important}
+.sheet-content:has(textarea.text-input) .btn.primary:active{background:var(--gold-soft)!important}
+</style>
+<script>
+(function(){
+ var RE=/^[\s\u200e\u200f]*(?:\p{Extended_Pictographic}[\uFE0F\u200D]*)+\s*/u;
+ /* صفوف الرسائل المغلقة: بدون قفل ملوّن */
+ var ROW='.sheet-content div[style*="padding: 14px"][style*="border-radius"]';
+ function fix(root){
+  if(!root||root.nodeType!==1)return;
+  [].slice.call(root.querySelectorAll(ROW)).concat(root.matches&&root.matches(ROW)?[root]:[]).forEach(function(e){
+   var n=e.firstChild;
+   if(n&&n.nodeType===3&&RE.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(RE,'');
+  });
+  /* ▶ يبقى رمزاً نصياً، و🎥 يُشال من قبل وبعد */
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,list=[];
+  while((t=w.nextNode()))list.push(t);
+  list.forEach(function(t){
+   var v=t.nodeValue;
+   if(v==='▶')t.nodeValue='\u25B6\uFE0E';
+   else if(v.indexOf('🎥')>-1&&t.parentNode&&t.parentNode.closest&&t.parentNode.closest('#cmpScreen'))t.nodeValue=v.replace(/\s*🎥\s*/g,' ');
+  });
+ }
+ var q=[],pend=false;
+ new MutationObserver(function(ms){
+  ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1)q.push(n)})});
+  if(!pend){pend=true;requestAnimationFrame(function(){pend=false;var a=q;q=[];a.forEach(fix)})}
+ }).observe(document.body,{childList:true,subtree:true});
+ fix(document.body);
+})();
+</script>
 </body>
 </html>
+
