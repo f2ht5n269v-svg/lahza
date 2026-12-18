@@ -4017,3 +4017,10 @@ window.lxAmbient={play:play,stop:stop,state:function(){return cur?cur.id:null}};
 </script>
 </body>
 </html>
+<script>
+setTimeout(function(){
+ var el=document.getElementById('lx-features'),m=['الكتلة: '+(el?'موجودة':'غير موجودة'),'اقتباس: '+(document.getElementById('qotd')?'ظاهر':'غير ظاهر'),'قطرة: '+(document.getElementById('ambBtn')?'موجودة':'غير موجودة')];
+ if(el&&!document.getElementById('qotd')){try{(0,eval)(el.textContent)}catch(e){m.push('خطأ: '+e.name+' - '+e.message)}}
+ alert(m.join('\n'));
+},3500);
+</script>
