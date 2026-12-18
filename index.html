@@ -3907,7 +3907,7 @@ function renderQ(){
 }
 var _ai=applyI18n;
 applyI18n=function(){var r=_ai.apply(this,arguments);try{renderQ()}catch(e){}return r};
-
+renderQ();
 /* ---------- أجواء الكتابة: أصوات تُولَّد برمجياً بدون أي ملف ---------- */
 var AC=null,MG=null,cur=null,NB={},VOL=parseFloat(LS('lahza-amb-vol'));
 if(!(VOL>=0&&VOL<=1))VOL=.5;
