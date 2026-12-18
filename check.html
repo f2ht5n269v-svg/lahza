@@ -1,0 +1,7 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="font:20px/1.9 sans-serif;padding:20px;direction:rtl"><p id="o">جاري الفحص...</p>
+<script>
+fetch('/index.html?nocache='+Date.now(),{cache:'reload'}).then(function(r){return r.text()}).then(function(t){
+ document.getElementById('o').innerHTML='حجم index.html المنشور: '+t.length+' حرف<br>فيه الكتلة (lx-features): '+(t.indexOf('lx-features')>-1?'نعم':'لا')+'<br>فيه سطور الفحص: '+(t.indexOf('الكتلة: ')>-1?'نعم':'لا')+'<br>آخر 60 حرف:<br><code dir="ltr">'+t.slice(-60).replace(/</g,'&lt;')+'</code>';
+}).catch(function(e){document.getElementById('o').textContent='خطأ: '+e});
+</script>
