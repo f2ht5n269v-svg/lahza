@@ -3870,6 +3870,150 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .lxo-tdate{color:#cdb985!important}
 /* صفحة اليوم: سؤال الجواب بنّي غامق على الرق */
 #dayMomentsGrid .moment-card>.moment-caption[style*="gold"]{color:#6b4a14!important}
-</style>
+<script id="lx-features">
+/* ===== لحظة: أجواء الكتابة (أصوات هادئة) + اقتباس اليوم ===== */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var TX={
+ ar:{amb_t:'أجواء الكتابة',amb_rain:'مطر',amb_sea:'أمواج',amb_cafe:'قهوة',amb_off:'إيقاف'},
+ en:{amb_t:'Writing ambience',amb_rain:'Rain',amb_sea:'Waves',amb_cafe:'Coffee',amb_off:'Off'},
+ sv:{amb_t:'Skrivstämning',amb_rain:'Regn',amb_sea:'Vågor',amb_cafe:'Kaffe',amb_off:'Av'}};
+TX.ar.amb_na='الصوت غير متاح في هذا العرض';TX.en.amb_na='Sound is not available in this view';TX.sv.amb_na='Ljud är inte tillgängligt här';
+TX.ar.amb_blocked='ما في صوت؟ ارفع الصوت وأطفئ زر الصامت';TX.en.amb_blocked='No sound? Turn the volume up and check the silent switch';TX.sv.amb_blocked='Inget ljud? Höj volymen och kontrollera ljudlöst-knappen';
+var HINT={ar:{cam_perm:'لم يتم إعطاء إذن الكاميرا. افتح لحظة من mylahza.com في Safari',mic_err:'تعذّر الوصول للميكروفون. افتح لحظة من mylahza.com في Safari'},
+ en:{cam_perm:'Camera permission denied. Open Lahza from mylahza.com in Safari',mic_err:'Cannot access the microphone. Open Lahza from mylahza.com in Safari'},
+ sv:{cam_perm:'Kamerabehörighet nekad. Öppna Lahza från mylahza.com i Safari',mic_err:'Kan inte komma åt mikrofonen. Öppna Lahza från mylahza.com i Safari'}};
+['ar','en','sv'].forEach(function(l){for(var k in TX[l])I[l][k]=TX[l][k];for(var h in HINT[l])I[l][h]=HINT[l][h]});
+
+/* ---------- اقتباس اليوم: عبارات أصلية بدون نسبة لأحد ---------- */
+var QB={
+ar:'اكتب اليوم كأنك تهمس لنفسك بعد عشر سنين|بعض الأيام لا تحتاج أن تكون عظيمة، يكفيها أن تكون صادقة|اللحظة الصغيرة التي لاحظتها اليوم ستصير ذكرى جميلة غداً|لا تنتظر يوماً مثالياً، فالأيام العادية هي التي تصنع الحكاية|الهدوء ليس فراغاً، هو مساحة يتسع فيها القلب|كل صفحة تكتبها بابٌ تفتحه على نفسك|ما تدوّنه اليوم سيشكرك عليه من ستكونه غداً|الامتنان يحوّل ما نملك إلى ما يكفينا|خطوة صغيرة اليوم أصدق من وعد كبير للغد|أجمل ما في بعض الأيام فنجان دافئ وصمت لطيف|الذاكرة تنسى التفاصيل، والكتابة تحفظها لك|كن لطيفاً مع نفسك كما تكون مع من تحب|لا بأس أن يكون يومك بطيئاً، فالجذور تنمو في الخفاء|اكتب ما تشعر به، لا ما ينبغي أن تشعر به|الفرح الصغير إذا دوّنته صار كبيراً|المطر لا يسأل الأرض إن كانت تستحقه|تعلّم أن ترى جمال اليوم قبل أن يصير ذكرى|ما لا تستطيع قوله بصوتك، قله بقلمك|التعب جزء من الرحلة وليس نهايتها|في كل صباح فرصة لتكتب سطراً جديداً|لا تقارن فصلك بحصاد غيرك|الأيام الثقيلة تمرّ، والكلمات التي كتبتها عنها تبقى|خذ نفساً عميقاً، فالحياة لا تُنجز كلها اليوم|أجمل الأشياء تحدث حين لا نستعجلها|أحياناً كل ما نحتاجه أن نصغي لأنفسنا قليلاً|القلب الهادئ يرى ما لا تراه العجلة|دوّن ما أضحكك، ستحتاجه في يوم حزين|لا شيء صغير حين يمسّ القلب|اليوم الذي لا تنجز فيه شيئاً قد يكون راحتك الحقيقية|اترك لنفسك مساحة لتخطئ وتتعلم|الذكريات الجميلة تُصنع ولا تُنتظر|السكينة عادة نتدرّب عليها كل يوم|من يكتب يومياته يعيش يومه مرتين|الكلمة الصادقة تستريح فيها الروح|خلف كل غيمة صباح يبحث عن طريقه|ليس المهم أن تكون أسرع، المهم أن تعرف وجهتك|افتح نافذة لقلبك قبل أن تفتح نافذة بيتك|بعض الشفاء يبدأ بسطر واحد صادق|اللطف لا يكلّف شيئاً ويغيّر كل شيء|ما زرعته بصمت سيزهر يوماً|دع الأيام تمشي على مهلها وامشِ معها|القهوة تبرد، والذكرى الجميلة تبقى دافئة|كل من مرّ بيومك ترك فيه أثراً، فانتبه|أنت أكثر من قائمة مهامك|لا تحمّل اليوم همّ الغد|الراحة ليست كسلاً، إنها وقود الطريق|احتفل بالصغير، فهو أصل الكبير|اكتب عن الناس الذين تحب، فهم أجمل ما في صفحاتك|حين تضيق بك الأمور، عُد إلى اللحظة الحاضرة|لا تؤجّل لطفك، فقد لا يتكرر الظرف|كل يوم صفحة بيضاء، وأنت من يملك القلم|تنفّس، واشرب ماءً، وابتسم لنفسك|أحياناً يكون الصمت أصدق جواب|لا تحكم على يومك قبل أن يكتمل|الأشياء البسيطة هي التي تبقى في الذاكرة|اسمح لنفسك أن تفرح دون سبب|من لاحظ تفاصيل يومه عاش فيه حقاً|ما أجمل أن تنهي يومك بكلمة شكر|الوقت يعلّمنا أن نحب ما بين أيدينا|لا تنسَ أن تسأل نفسك كيف حالك اليوم|حتى أصغر ضوء يغيّر وجه الغرفة المظلمة|الخطأ درس لم يكتمل بعد|ارفق بنفسك، فأنت في طريق طويل|اجعل لبيتك رائحة قهوة ولقلبك رائحة طمأنينة|التجربة تُكتب مرة، وتُفهم مرات|لا تستعجل النضج، فالثمرة تحتاج صيفها|كل ما مضى علّمك شيئاً، فاحمله بخفة|كن حاضراً في يومك كما تحب أن يحضر فيك من تحب|الأمل ضوء صغير لا يحتاج إذناً ليشتعل|سجّل اليوم، فغداً ستتغير الصورة|ما تحبه يستحق أن تمنحه وقتك|قليل من الهدوء يغسل كثيراً من التعب|ليس كل ما يُشغلك يستحق قلبك|اجعل من يومك حكاية صغيرة تستحق أن تُروى|حين تكتب، أنت لا تسجّل الوقت بل تحفظ نفسك|الابتسامة التي منحتها اليوم قد تكون أجمل ما في يوم أحدهم|للغيم وقتٌ وللشمس وقت، وكلاهما جزء من السماء|لا تخشَ البدايات الصغيرة|دقيقة هدوء الآن توفّر ساعة توتر لاحقاً|عش اللحظة بقلبك، ثم دوّنها بيدك',
+en:'Write today as if you were whispering to yourself ten years from now|Some days do not need to be great, only honest|The small moment you noticed today becomes tomorrow’s fond memory|Do not wait for a perfect day, ordinary days make the story|Quiet is not emptiness, it is room for the heart|Every page you write is a door you open to yourself|What you record today will thank you tomorrow|Gratitude turns what we have into enough|A small step today is truer than a big promise for tomorrow|Sometimes the best part of a day is a warm cup and a gentle silence|Memory forgets the details, writing keeps them for you|Be as kind to yourself as you are to those you love|It is fine if your day is slow, roots grow in secret|Write what you feel, not what you think you should feel|A small joy, once written down, grows|Rain never asks the earth whether it deserves it|Learn to see the beauty of today before it becomes a memory|What you cannot say aloud, say with your pen|Tiredness is part of the journey, not the end of it|Every morning is a chance to write a new line|Do not compare your season to someone else’s harvest|Heavy days pass, and the words you wrote about them stay|Take a deep breath, life does not all get done today|The loveliest things happen when we do not rush them|A calm heart sees what hurry never does|Write down what made you laugh, you will need it on a sad day|Nothing is small when it touches the heart|Leave yourself room to make mistakes and learn|Beautiful memories are made, not waited for|Peace is a habit we practise every day|Whoever keeps a diary lives each day twice|You are more than your to-do list|Celebrate the small, it is the root of the big|Do not postpone your kindness|Every day is a blank page, and you hold the pen|Do not judge your day before it is finished|A little quiet washes away a lot of tiredness|Write about the people you love, they are the best part of your pages|Even the smallest light changes a dark room',
+sv:'Skriv idag som om du viskade till dig själv om tio år|Vissa dagar behöver inte vara stora, bara ärliga|Det lilla ögonblick du märkte idag blir ett fint minne imorgon|Vänta inte på en perfekt dag, vanliga dagar skapar berättelsen|Stillhet är inte tomhet, det är plats för hjärtat|Varje sida du skriver är en dörr in till dig själv|Det du skriver ner idag kommer du att vara tacksam för imorgon|Tacksamhet gör det vi har till nog|Ett litet steg idag är sannare än ett stort löfte imorgon|Ibland är det bästa med en dag en varm kopp och en mjuk tystnad|Minnet glömmer detaljerna, skrivandet bevarar dem åt dig|Var lika snäll mot dig själv som mot dem du älskar|Det är okej att dagen går långsamt, rötter växer i det tysta|Skriv det du känner, inte det du tror att du borde känna|En liten glädje växer när du skriver ner den|Regnet frågar inte jorden om den förtjänar det|Lär dig se dagens skönhet innan den blir ett minne|Det du inte kan säga högt kan du skriva|Tröttheten är en del av resan, inte slutet på den|Varje morgon är en chans att skriva en ny rad|Jämför inte din säsong med någon annans skörd|Tunga dagar går över, orden du skrev om dem finns kvar|Andas djupt, livet blir inte klart idag|De vackraste sakerna händer när vi inte jagar dem|Ett lugnt hjärta ser det som brådska aldrig ser|Skriv ner det som fick dig att skratta, du behöver det en sorgsen dag|Inget är litet när det rör hjärtat|Ge dig själv utrymme att misslyckas och lära|Fina minnen skapas, de väntas inte på|Frid är en vana vi övar varje dag|Den som för dagbok lever varje dag två gånger|Du är mer än din att-göra-lista|Fira det lilla, det är roten till det stora|Skjut inte upp din vänlighet|Varje dag är ett tomt blad och du håller pennan|Döm inte din dag innan den är slut|Lite stillhet tvättar bort mycket trötthet|Skriv om människorna du älskar, de är det bästa på dina sidor|Även det minsta ljus förändrar ett mörkt rum'
+};
+var QA={};Object.keys(QB).forEach(function(k){QA[k]=QB[k].split('|')});
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function order(n,seed){var p=[],i,j,x,r=rng(seed);for(i=0;i<n;i++)p.push(i);for(i=n-1;i>0;i--){j=Math.floor(r()*(i+1));x=p[i];p[i]=p[j];p[j]=x}return p}
+/* كل اقتباس يظهر مرة واحدة بكل دورة، وترتيب الدورة يتغيّر */
+function quoteFor(d,lang){var a=QA[lang]||QA.ar,n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),c=Math.floor(n/a.length);return a[order(a.length,1000+c)[n%a.length]]}
+window.lxQuoteFor=quoteFor;
+var qEl=document.createElement('div');qEl.id='qotd';qEl.className='qotd';
+function renderQ(){
+ var h=$('hijriDate');if(!h)return;
+ if(qEl.parentNode!==h.parentNode)h.parentNode.insertBefore(qEl,h.nextSibling);
+ qEl.innerHTML='<i>✦</i><p></p>';qEl.querySelector('p').textContent=quoteFor(new Date(),S.lang);
+ qEl.dir=document.documentElement.dir;qEl.style.marginTop=h.textContent?'-14px':'6px';
+}
+var _ai=applyI18n;
+applyI18n=function(){var r=_ai.apply(this,arguments);try{renderQ()}catch(e){}return r};
+renderQ();
+
+/* ---------- أجواء الكتابة: أصوات تُولَّد برمجياً بدون أي ملف ---------- */
+var AC=null,MG=null,cur=null,NB={},VOL=parseFloat(LS('lahza-amb-vol'));
+if(!(VOL>=0&&VOL<=1))VOL=.5;
+var SIL=null;
+function silent(on){
+ try{
+  if(on&&!SIL){var n=800,b=new ArrayBuffer(44+n),v=new DataView(b),i;
+   var w=function(o,t){for(var k=0;k<t.length;k++)v.setUint8(o+k,t.charCodeAt(k))};
+   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+   for(i=0;i<n;i++)v.setUint8(44+i,128);
+   SIL=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));SIL.loop=true;SIL.setAttribute('playsinline','');
+  }
+  if(SIL){if(on){var pr=SIL.play&&SIL.play();if(pr&&pr.catch)pr.catch(function(){})}else if(SIL.pause)SIL.pause()}
+ }catch(e){}
+}
+function eng(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  try{AC=new C();MG=AC.createGain();MG.gain.value=VOL;MG.connect(AC.destination)}catch(e){AC=null;return null}}
+ if(AC.state==='suspended'){try{AC.resume()}catch(e){}}
+ return AC;
+}
+function nbuf(kind){
+ if(NB[kind])return NB[kind];
+ var n=Math.floor(AC.sampleRate*3),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0),i,w,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,l=0;
+ for(i=0;i<n;i++){w=Math.random()*2-1;
+  if(kind==='white')d[i]=w;
+  else if(kind==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}
+  else{b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+ }
+ var f=Math.floor(AC.sampleRate*.05),k;
+ for(i=0;i<f;i++){k=i/f;d[i]=d[i]*k+d[n-f+i]*(1-k)}
+ NB[kind]=b;return b;
+}
+function nsrc(kind){var s=AC.createBufferSource();s.buffer=nbuf(kind);s.loop=true;s.start(0,Math.random()*2);return s}
+function fl(type,f,q){var x=AC.createBiquadFilter();x.type=type;x.frequency.value=f;if(q)x.Q.value=q;return x}
+function gn(v){var x=AC.createGain();x.gain.value=v;return x}
+function chain(){var a=arguments,i;for(i=0;i<a.length-1;i++)a[i].connect(a[i+1]);return a[a.length-1]}
+function pan(n,p){if(AC.createStereoPanner){var x=AC.createStereoPanner();x.pan.value=p;n.connect(x);return x}return n}
+function lfo(f,depth,param,O){var o=AC.createOscillator();o.frequency.value=f;var d=gn(depth);o.connect(d);d.connect(param);o.start();O.push(o)}
+function scene(id){
+ var out=gn(0),SR=[],O=[],T=[],alive=true;out.connect(MG);
+ function tm(fn,min,max){var h;(function loop(){h=setTimeout(function(){if(!alive)return;fn();loop()},min+Math.random()*(max-min))})();T.push(function(){clearTimeout(h)})}
+ if(id==='rain'){
+  var a=nsrc('pink'),b=nsrc('brown');SR.push(a,b);
+  chain(a,fl('highpass',600),fl('lowpass',7500),gn(.5),out);chain(b,fl('lowpass',380),gn(.45),out);
+  var drop=function(){var s=AC.createBufferSource();s.buffer=nbuf('white');var t0=AC.currentTime,g=gn(0),bp=fl('bandpass',1400+Math.random()*3200,5+Math.random()*6),pk=.05+Math.random()*.12;
+   s.connect(bp);bp.connect(g);pan(g,Math.random()*1.6-.8).connect(out);
+   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(pk,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+.05+Math.random()*.05);s.start(t0,Math.random()*2.5,.12)};
+  tm(drop,35,220);
+ }else if(id==='sea'){
+  var n1=nsrc('pink'),lp=fl('lowpass',900),wg=gn(.5);SR.push(n1);chain(n1,lp,wg,out);
+  lfo(.07,.22,wg.gain,O);lfo(.11,.22,wg.gain,O);lfo(.09,500,lp.frequency,O);
+  var h=nsrc('white'),hg=gn(.04);SR.push(h);chain(h,fl('highpass',3500),hg,out);lfo(.09,.03,hg.gain,O);
+ }else{
+  var c1=nsrc('brown'),c2=nsrc('pink');SR.push(c1,c2);
+  chain(c1,fl('lowpass',320),gn(.3),out);chain(c2,fl('bandpass',1100,.6),gn(.05),out);
+  var bloop=function(){if(!alive)return;var o=AC.createOscillator(),g=gn(0),t0=AC.currentTime,f=170+Math.random()*260;
+   o.type='sine';o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*(1.6+Math.random()*.6),t0+.07);
+   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05+Math.random()*.07,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+.11);
+   o.connect(g);pan(g,Math.random()*1.2-.6).connect(out);o.start(t0);o.stop(t0+.13)};
+  tm(function(){var k=1+(Math.random()<.35?Math.floor(Math.random()*3):0),i;for(i=0;i<k;i++)setTimeout(bloop,i*70+Math.random()*40)},140,950);
+ }
+ out.gain.setTargetAtTime(1,AC.currentTime,.6);
+ return {stop:function(){alive=false;T.forEach(function(f){f()});out.gain.setTargetAtTime(0,AC.currentTime,.25);
+  setTimeout(function(){SR.concat(O).forEach(function(x){try{x.stop()}catch(e){}});try{out.disconnect()}catch(e){}},1500)}};
+}
+function play(id){
+ if(!eng()){toast(t('amb_na'),1);return false}
+ silent(true);stop(true);cur={id:id,sc:scene(id)};LS('lahza-amb',id);ui();
+ setTimeout(function(){if(cur&&AC&&AC.state!=='running')toast(t('amb_blocked'),1)},700);
+ return true}
+function stop(quiet){if(cur){cur.sc.stop();cur=null}silent(false);if(!quiet)ui()}
+
+/* ---------- الواجهة: زر قطرة صغير بشاشة الكتابة ---------- */
+var css=document.createElement('style');
+css.textContent='#toast{border-radius:16px;padding:11px 18px;line-height:1.7;width:max-content;max-width:86%;font-size:.9rem}.qotd{max-width:300px;margin:-14px auto 30px;text-align:center}.qotd i{display:block;font-style:normal;color:var(--gold);font-size:.7rem;letter-spacing:.4em;margin-bottom:8px;opacity:.8}.qotd p{font:italic 1.08rem/1.9 var(--fq);color:var(--text-2)}'+
+'#ambBtn{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:25;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,.4);background:rgba(22,15,10,.7);color:#e6cf8a;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}'+
+'#ambBtn:active{transform:scale(.88)}#ambBtn.on{background:rgba(212,175,55,.22);border-color:#e8cf85}#ambBtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}'+
+'#ambPanel{position:fixed;top:calc(60px + env(safe-area-inset-top));right:14px;z-index:26;width:210px;padding:12px;border-radius:20px;background:rgba(22,15,10,.95);border:1px solid rgba(212,175,55,.35);box-shadow:0 14px 36px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}'+
+'#ambPanel .at{font:1rem var(--fq);color:#e3d09e;text-align:center;margin-bottom:6px}#ambPanel button.ao{display:block;width:100%;padding:9px 12px;border-radius:12px;color:#ecdcae;font:500 .98rem var(--fb);text-align:start}'+
+'#ambPanel button.ao.on{background:rgba(212,175,55,.16);color:#f2dc8f}#ambPanel input[type=range]{width:100%;margin-top:8px;accent-color:#c6a664}';
+document.head.appendChild(css);
+var tx=$('textScreen');
+if(tx){
+ var btn=document.createElement('button');btn.id='ambBtn';btn.type='button';btn.setAttribute('aria-label','ambience');
+ btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>';
+ var panel=document.createElement('div');panel.id='ambPanel';panel.className='hidden';
+ tx.appendChild(btn);tx.appendChild(panel);
+ var build=function(){
+  panel.innerHTML='';var h=document.createElement('div');h.className='at';h.textContent=t('amb_t');panel.appendChild(h);
+  [['rain','amb_rain'],['sea','amb_sea'],['cafe','amb_cafe'],[null,'amb_off']].forEach(function(a){
+   var b=document.createElement('button');b.type='button';b.className='ao'+((cur&&cur.id===a[0])||(!cur&&!a[0])?' on':'');b.textContent=t(a[1]);
+   b.onclick=function(e){e.stopPropagation();if(a[0])play(a[0]);else stop();panel.classList.add('hidden')};panel.appendChild(b)});
+  var r=document.createElement('input');r.type='range';r.min='0';r.max='1';r.step='.05';r.value=String(VOL);
+  r.oninput=function(){VOL=parseFloat(r.value);if(MG)MG.gain.setTargetAtTime(VOL,AC.currentTime,.05);LS('lahza-amb-vol',String(VOL))};panel.appendChild(r);
+ };
+ btn.onclick=function(e){e.stopPropagation();if(panel.classList.contains('hidden')){build();panel.classList.remove('hidden')}else panel.classList.add('hidden')};
+ document.addEventListener('click',function(e){if(!panel.classList.contains('hidden')&&!panel.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))panel.classList.add('hidden')});
+ new MutationObserver(function(){if(tx.classList.contains('hidden')){stop();panel.classList.add('hidden')}}).observe(tx,{attributes:true,attributeFilter:['class']});
+}
+function ui(){var b=$('ambBtn');if(b)b.classList.toggle('on',!!cur)}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&cur)stop()});
+window.lxAmbient={play:play,stop:stop,state:function(){return cur?cur.id:null}};
+})();
+</script>
 </body>
 </html>
