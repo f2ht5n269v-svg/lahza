@@ -1,0 +1,24 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="font:17px/1.9 sans-serif;padding:16px;direction:rtl"><p id="o">جاري الفحص (10 ثواني)...</p>
+<iframe id="f" style="position:absolute;left:-9999px;width:390px;height:800px;border:0"></iframe>
+<script>
+var out=[],o=document.getElementById('o');
+function add(s){out.push(s);o.innerHTML=out.join('<br>')}
+var os=(navigator.userAgent.match(/OS [0-9_]+/)||['؟'])[0];add('النظام: '+os);
+function get(u){return fetch(u+(u.indexOf('?')<0?'?':'&')+'n='+Date.now(),{cache:'reload'}).then(function(r){return r.text()})}
+Promise.all([get('/'),get('/index.html')]).then(function(a){
+ add('الصفحة "/": '+a[0].length+' حرف، الكتلة: '+(a[0].indexOf('lx-features')>-1?'نعم':'لا'));
+ add('index.html: '+a[1].length+' حرف، الكتلة: '+(a[1].indexOf('lx-features')>-1?'نعم':'لا'));
+ var re=/<script[^>]*>([\s\S]*?)<\/script>/g,m,i=0,bad=0;
+ while((m=re.exec(a[0]))){i++;if(!m[1].trim())continue;try{new Function(m[1])}catch(e){bad++;add('خطأ صياغة بالسكربت '+i+': '+e.message)}}
+ add('سكربتات: '+i+'، فيها خطأ صياغة: '+bad);
+ var f=document.getElementById('f');
+ f.onload=function(){setTimeout(function(){try{
+  var d=f.contentDocument;add('اقتباس بالصفحة الحقيقية: '+(d.getElementById('qotd')?'موجود':'غير موجود'));add('قطرة: '+(d.getElementById('ambBtn')?'موجودة':'غير موجودة'));
+  if(!d.getElementById('qotd')){var s=d.getElementById('lx-features');
+   if(s){try{f.contentWindow.eval(s.textContent);add('إعادة تشغيل الكتلة: نجحت')}catch(e){add('خطأ تشغيل: '+e.name+' - '+e.message)}}
+   else add('الكتلة غير موجودة بالصفحة الحقيقية')}
+ }catch(x){add('تعذّر الفحص: '+x)}},3000)};
+ f.src='/?chk='+Date.now();
+}).catch(function(e){add('خطأ: '+e)});
+</script>
